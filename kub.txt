@@ -1,0 +1,35 @@
+https://teams.microsoft.com/l/message/19:meeting_NjdkMzNkOTgtNWUzNy00ZGJhLTk2YzYtMWNkZmNhOTU4NDZl@thread.v2/1760707435169?context=%7B%22contextType%22%3A%22chat%22%7D
+
+* les commandes pour donner accès Jenkins à minikube :
+ 
+sudo mkdir -p /var/lib/jenkins/.kube
+sudo mkdir -p /var/lib/jenkins/.minikube
+ 
+sudo cp -r /home/vagrant/.kube/* /var/lib/jenkins/.kube/
+sudo cp -r /home/vagrant/.minikube/* /var/lib/jenkins/.minikube/
+ 
+* Donner les bons droits d’accès à Jenkins
+ 
+sudo chown -R jenkins:jenkins /var/lib/jenkins/.kube
+sudo chown -R jenkins:jenkins /var/lib/jenkins/.minikube
+ 
+ 
+*
+Vérifier les permissions du fichier original
+ 
+sudo chown vagrant:vagrant /home/vagrant/.kube/config
+chmod 600 /home/vagrant/.kube/config
+ 
+ 
+*Tester que Jenkins peut utiliser kubectl
+ 
+sudo -u jenkins kubectl get nodes
+ 
+ 
+*ajouter jenkins au groupe vagrant
+sudo usermod -aG vagrant jenkins
+sudo chmod -R 750 /home/vagrant/.minikube
+sudo chown -R vagrant:vagrant /home/vagrant/.minikube
+ 
+ 
+sudo -u jenkins kubectl get pods -n devops
